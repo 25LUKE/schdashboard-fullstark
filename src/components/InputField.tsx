@@ -7,23 +7,31 @@ type InputFieldProps = {
     name: string;
     defaultValue?: string;
     error?: FieldError;
+    hidden?: boolean;
     inputProps?: React.InputHTMLAttributes<HTMLInputElement>;
 }
-const InputField = (
-    {label, type = "text", register, name, defaultValue, error, inputProps}:InputFieldProps
-) => {
+const InputField = ({
+  label, 
+  type = "text", 
+  register, 
+  name, 
+  defaultValue, 
+  error, 
+  hidden,
+  inputProps,
+}:InputFieldProps) => {
 
   return (
-    <div className="flex flex-col gap-2 w-full md:w-1/4">
-        <label className="text-sm text-gray-400">{label}</label>
-        <input 
-            type={type} 
-            {...register(name)}
-            {...inputProps}
-            defaultValue={defaultValue}
-            className="ring-[1.5px] ring-gray-300 p-2 rounded-md text-sm w-full"
-        />
-        {error?.message && <p className="text-xs text-red-500">{error?.message.toString()}</p>}
+    <div className={hidden ? "hidden" : "flex flex-col gap-2 w-full md:w-1/4"}>
+      <label className="text-sm text-gray-400">{label}</label>
+      <input
+          type={type} 
+          {...register(name)}
+          {...inputProps}
+          defaultValue={defaultValue}
+          className="ring-[1.5px] ring-gray-300 p-2 rounded-md text-sm w-full"
+      />
+      {error?.message && <p className="text-xs text-red-500">{error?.message.toString()}</p>}
     </div>
   )
 }

@@ -20,7 +20,7 @@ const schema = z.object({
   phone: z.string().min(1, { message: "Phone is required!" }),
   address: z.string().min(1, { message: "Address is required!" }),
   bloodType: z.string().min(1, { message: "Blood Type is required!" }),
-  birthday: z.date({ message: "Birthday is required!" }),
+  birthDay: z.date({ message: "BirthDay is required!" }),
   sex: z.enum(["male", "female"], { message: "Sex is required!" }),
   img: z.instanceof(File, { message: "Image is required" }),
 });
@@ -116,11 +116,11 @@ const StudentForm = ({
           error={errors.bloodType}
         />
         <InputField
-          label="Birthday"
-          name="birthday"
-          defaultValue={data?.birthday}
+          label="BirthDay"
+          name="birthDay"
+          defaultValue={data?.birthDay}
           register={register}
-          error={errors.birthday}
+          error={errors.birthDay}
           type="date"
         />
         <div className="flex flex-col gap-2 w-full md:w-1/4">

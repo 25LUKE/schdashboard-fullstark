@@ -18,7 +18,7 @@ const schema = z.object({
     phoneNumber: z.string().min(1,{message: 'Phone is required'}),
     address: z.string().min(1,{message: 'Address is required'}),
     bloodType: z.string().min(1,{message: 'Blood Type is required'}),
-    birthday: z.date({message: 'Birthday is required'}),
+    birthDay: z.date({message: 'BirthDay is required'}),
     sex: z.enum(["male", "female"], {message: 'Sex is required'}),
     img: z.instanceof(File, {message: 'Image is required'}),
   });
@@ -29,7 +29,7 @@ const TeacherForm = ({
     type, 
     data,
 }: {
-    type: "Create" | "Update";
+    type: "create" | "update";
     data?: any;
 }) => {
     const {
@@ -110,10 +110,10 @@ const TeacherForm = ({
             />
             <InputField
                 label="Birth Day"
-                name="birthday"
-                defaultValue={data?.birthday}
+                name="birthDay"
+                defaultValue={data?.birthDay}
                 register={register}
-                error={errors.birthday}
+                error={errors.birthDay}
                 type="date"
             />
             <div className="flex flex-col gap-2 w-full md:w-1/4">
@@ -123,7 +123,11 @@ const TeacherForm = ({
                     <option value="male">Male</option>
                     <option value="female">Female</option>
                 </select>
-                {errors.sex && <p className="text-xs text-red-500">{errors.sex.toString()}</p>}
+                {errors.sex?.message && (
+                    <p className="text-xs text-red-500">
+                        {errors.sex.message.toString()}
+                    </p>
+                )}
             </div>
             <div className="flex flex-col gap-2 w-full md:w-1/4 justify-center">
                 <label className="text-sm text-gray-500 flex items-center gap-2 cursor-pointer" htmlFor="img">
@@ -134,7 +138,7 @@ const TeacherForm = ({
                 {errors.img && <p className="text-xs text-red-500">{errors.img.toString()}</p>}
             </div>
         </div>
-        <button className="bg-blue-400 text-white p-2 rounded-md">{type === "Create" ? "Create" : "Update"}</button>
+        <button className="bg-blue-400 text-white p-2 rounded-md">{type === "create" ? "create" : "update"}</button>
     </form>
   )
 }
